@@ -62,6 +62,7 @@ Deployment is handled in `platform-gitops`, where Kargo picks up the new tag and
 - Stage 1 (`node:24-alpine`) runs `npm ci` and `npm run build` with `VITE_APP_VERSION` set from `APP_VERSION`.
 - Stage 2 is `nginxinc/nginx-unprivileged`, which runs as uid 101 and listens on 8080, so the pod needs no root and no privileged port, as the cluster's Pod Security and Kyverno rules require. Only `dist/` and `nginx.conf` are copied in.
 - `nginx.conf` sends unknown paths to `index.html`, so reloading a deep link such as `/books/details/<id>` works, and sets caching: hashed files in `/assets/` are cached for a year, `index.html` never.
+- `nginx.conf` also answers `/healthz` for health checks and writes request logs in the [org's log format](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md).
 
 ## In the developer portal
 
