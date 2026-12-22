@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint and build
+        run: npm run lint && npm run build
+
+  image-check:
+    if: github.event_name == 'pull_request'
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-build.yml@v1
+    permissions:
+      contents: read
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: install
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-release.yml@v1
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      security-events: write
+    with:
+      image: bookstore-frontend
