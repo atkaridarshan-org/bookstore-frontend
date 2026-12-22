@@ -7,6 +7,10 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # needs eslint 9, which is its own migration
+      - dependency-name: eslint-plugin-react-refresh
+        versions: [">=0.5"]
   - package-ecosystem: docker
     directory: /
     schedule:
