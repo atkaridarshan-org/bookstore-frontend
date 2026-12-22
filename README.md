@@ -20,7 +20,7 @@ docker build --build-arg APP_VERSION=1.2.3 -t bookstore-frontend:local .
 docker run --rm -p 8080:8080 bookstore-frontend:local
 ```
 
-The image calls the API on its own origin (`/books`), so on its own it shows an error until something routes `/books` to the backend, as the cluster gateway does.
+The image calls the API on its own origin (`/api/books`), so on its own it shows an error until something routes `/api` to the backend, as the cluster gateway does.
 
 ## How the API URL works
 
@@ -29,7 +29,7 @@ The app reads `VITE_API_BACKEND_URL` at build time; Vite inlines it into the Jav
 | File | Used by | Value | Result |
 |---|---|---|---|
 | `.env.development` | `npm run dev` | `http://localhost:8000` | Calls the local API on another port (the API allows CORS) |
-| `.env.production` | `npm run build`, so every image | empty | Calls `/books` on the same origin; the cluster gateway sends `/books` to the backend and everything else to this app |
+| `.env.production` | `npm run build`, so every image | empty | Calls `/api/books` on the same origin; the cluster gateway sends `/api` to the backend and everything else to this app |
 
 One image therefore runs unchanged in dev, staging and prod: build once, promote the same digest. For a private override, use `.env.development.local` (gitignored).
 

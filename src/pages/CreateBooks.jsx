@@ -23,7 +23,7 @@ const CreateBooks = () => {
     setLoading(true);
     const url = import.meta.env.VITE_API_BACKEND_URL;
     axios
-      .post(`${url}/books`, data)
+      .post(`${url}/api/books`, data)
       .then(() => {
         setLoading(false);
         enqueueSnackbar("Book Created Successfully", { variant: "success" });

@@ -20,7 +20,7 @@ const Home = () => {
     setLoading(true);
     const url = import.meta.env.VITE_API_BACKEND_URL;
     axios
-      .get(`${url}/books`)
+      .get(`${url}/api/books`)
       .then((response) => {
         setBooks(response.data.data);
         setLoading(false);

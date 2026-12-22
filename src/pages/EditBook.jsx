@@ -23,7 +23,7 @@ const EditBook = () => {
     setLoading(true);
     const url = import.meta.env.VITE_API_BACKEND_URL;
     axios
-      .get(`${url}/books/${id}`)
+      .get(`${url}/api/books/${id}`)
       .then((response) => {
         setAuthor(response.data.author);
         setPublishYear(response.data.publishYear);
@@ -42,7 +42,7 @@ const EditBook = () => {
     setLoading(true);
     const url = import.meta.env.VITE_API_BACKEND_URL;
     axios
-      .put(`${url}/books/${id}`, data)
+      .put(`${url}/api/books/${id}`, data)
       .then(() => {
         setLoading(false);
         enqueueSnackbar("Book Edited Successfully", { variant: "success" });
