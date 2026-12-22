@@ -10,7 +10,7 @@ const BookModal = ({ book, onClose }) => {
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="w-[600px] max-w-full h-[400px] bg-white rounded-xl p-4 flex flex-col relative"
+        className="w-[600px] max-w-full h-[400px] bg-white text-gray-900 rounded-xl p-4 flex flex-col relative"
       >
         <AiOutlineClose
           className="absolute right-6 top-6 text-3xl text-red-600 cursor-pointer"
@@ -28,13 +28,6 @@ const BookModal = ({ book, onClose }) => {
           <BiUserCircle className="text-red-300 text-2xl" />
           <h2 className="my-1">{book.author}</h2>
         </div>
-        <p className="mt-4">Anything you want to show</p>
-        <p className="my-2">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa,
-          corporis molestias aliquid quia vel itaque non quae libero molestiae,
-          veniam voluptas, id quasi error nulla debitis rem minima similique
-          corrupti.
-        </p>
       </div>
     </div>
   );
