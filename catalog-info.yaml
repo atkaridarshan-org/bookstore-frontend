@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: bookstore-frontend # must equal the Helm release name, which labels the pods
+  description: Web UI for listing, creating, editing and deleting books
+  annotations:
+    github.com/project-slug: atkaridarshan-org/bookstore-frontend
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: bookstore-frontend
+    argocd/app-selector: backstage.io/kubernetes-id=bookstore-frontend
+  tags: [react, vite]
+spec:
+  type: website
+  lifecycle: production
+  owner: bookstore-team
+  system: bookstore # defined in bookstore-backend
+  consumesApis: [bookstore-api]

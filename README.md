@@ -63,6 +63,12 @@ Deployment is handled in `platform-gitops`, where Kargo picks up the new tag and
 - Stage 2 is `nginxinc/nginx-unprivileged`, which runs as uid 101 and listens on 8080, so the pod needs no root and no privileged port, as the cluster's Pod Security and Kyverno rules require. Only `dist/` and `nginx.conf` are copied in.
 - `nginx.conf` sends unknown paths to `index.html`, so reloading a deep link such as `/books/details/<id>` works, and sets caching: hashed files in `/assets/` are cached for a year, `index.html` never.
 
+## In the developer portal
+
+`catalog-info.yaml` registers this repo in Backstage: this component, which consumes the `bookstore-api` that `bookstore-backend` provides.
+
+The component's name must stay equal to the Helm release name in `platform-gitops`, because the portal finds pods by the label the chart derives from it. `mkdocs.yml` and `docs/` become the Docs tab.
+
 ## Known gaps
 
 - There are no automated tests yet; CI runs the linter and a production build.
