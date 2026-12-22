@@ -15,7 +15,9 @@ updates:
       npm-minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # needs eslint 9, which is its own migration
+      # eslint 9 is its own migration, and eslint-plugin-react does not support 10 yet
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
       - dependency-name: eslint-plugin-react-refresh
         versions: [">=0.5"]
   - package-ecosystem: docker
