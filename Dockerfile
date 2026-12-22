@@ -1,7 +1,7 @@
 # ────────────── Stage 1: build the static site ──────────────
 # Static files are the same on every CPU architecture, so build them once on the build machine's
 # own platform instead of under emulation for each target platform.
-FROM --platform=$BUILDPLATFORM node:22-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:26-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
