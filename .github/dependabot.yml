@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # These only work when updated together
+      react:
+        patterns: [react, react-dom, '@types/react', '@types/react-dom']
+      vite:
+        patterns: [vite, '@vitejs/*']
+      tailwind:
+        patterns: [tailwindcss, '@tailwindcss/*']
       npm-minor-and-patch:
         update-types: [minor, patch]
     ignore:
