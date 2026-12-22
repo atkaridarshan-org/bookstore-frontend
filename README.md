@@ -37,7 +37,7 @@ One image therefore runs unchanged in dev, staging and prod: build once, promote
 
 | Build arg | Default | Meaning |
 |---|---|---|
-| `APP_VERSION` | `dev` | Release version, shown in the header. Set by CI from the git tag. |
+| `APP_VERSION` | `dev` | Version shown in the header: `X.Y.Z` for a release, `main-<short sha>` for a main build. Set by CI. |
 
 There is no runtime configuration.
 
@@ -46,6 +46,7 @@ There is no runtime configuration.
 CI is defined in `.github/workflows/ci.yml` and runs the org's shared pipelines from `atkaridarshan-org/ci-workflows`:
 
 - Pull request: `npm ci`, `npm run lint` (zero warnings allowed), `npm run build`, and an image build with a vulnerability report.
+- Merge to `main`: the image is published as `ghcr.io/atkaridarshan-org/bookstore-frontend:main-<short sha>`, which the dev environment follows automatically.
 - Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed as `ghcr.io/atkaridarshan-org/bookstore-frontend:X.Y.Z`, scanned, given an SBOM and signed with cosign.
 
 To release:
