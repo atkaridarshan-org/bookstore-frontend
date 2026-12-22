@@ -2,7 +2,7 @@
 
 The Bookstore web UI: a React single-page app (Vite, Tailwind) for listing, creating, editing and deleting books through the `bookstore-backend` API. In production it is a static site served by nginx.
 
-Owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
+Part of the **Bookstore** project (with `bookstore-frontend` and `bookstore-backend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
 
 ## Run locally
 
