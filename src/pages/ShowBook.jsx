@@ -20,6 +20,7 @@ const ShowBook = () => {
       })
       .catch((error) => {
         console.log(error);
+        setBooks(null);
         setLoading(false);
       });
   }, [id]);
@@ -30,6 +31,8 @@ const ShowBook = () => {
       <h1 className="text-3xl my-4">Show Book</h1>
       {loading ? (
         <Spinner />
+      ) : !book ? (
+        <p role="alert">This book could not be loaded. It may have been deleted.</p>
       ) : (
         <div className="flex flex-col border-2 border-sky-400 rounded-xl w-fit p-4">
           <div className="my-4">
@@ -54,7 +57,7 @@ const ShowBook = () => {
           </div>
           <div className="my-4">
             <span className="text-xl mr-4 text-gray-500">Last Update Time</span>
-            <span>{new Date(book.updateAt).toString()}</span>
+            <span>{new Date(book.updatedAt).toString()}</span>
           </div>
         </div>
       )}
