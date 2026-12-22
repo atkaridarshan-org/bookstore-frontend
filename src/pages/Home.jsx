@@ -11,13 +11,12 @@ import { useTheme } from "../context/ThemeContext";
 
 const Home = () => {
   const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [showType, setShowType] = useState("table");
   const { enqueueSnackbar } = useSnackbar();
   const { dark, setDark } = useTheme();
 
   useEffect(() => {
-    setLoading(true);
     const url = import.meta.env.VITE_API_BACKEND_URL;
     axios
       .get(`${url}/api/books`)
