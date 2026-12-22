@@ -1,5 +1,68 @@
 # bookstore-frontend
 
-Bookstore React frontend.
+The Bookstore web UI: a React single-page app (Vite, Tailwind) for listing, creating, editing and deleting books through the `bookstore-backend` API. In production it is a static site served by nginx.
 
-Part of the `atkaridarshan-org` internal developer platform. Ownership: see `.github/CODEOWNERS`.
+Part of the **Bookstore** project (with `bookstore-frontend` and `bookstore-backend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
+
+## Run locally
+
+Start the API first (in `bookstore-backend`: `docker compose up`), then:
+
+```bash
+npm install
+npm run dev      # http://localhost:5173, calls the API at http://localhost:8000
+```
+
+To try the production image:
+
+```bash
+docker build --build-arg APP_VERSION=1.2.3 -t bookstore-frontend:local .
+docker run --rm -p 8080:8080 bookstore-frontend:local
+```
+
+The image calls the API on its own origin (`/books`), so on its own it shows an error until something routes `/books` to the backend, as the cluster gateway does.
+
+## How the API URL works
+
+The app reads `VITE_API_BACKEND_URL` at build time; Vite inlines it into the JavaScript bundle, so it cannot be changed when the container starts. Instead of building a different image per environment, the value comes from Vite's per-mode env files, both committed:
+
+| File | Used by | Value | Result |
+|---|---|---|---|
+| `.env.development` | `npm run dev` | `http://localhost:8000` | Calls the local API on another port (the API allows CORS) |
+| `.env.production` | `npm run build`, so every image | empty | Calls `/books` on the same origin; the cluster gateway sends `/books` to the backend and everything else to this app |
+
+One image therefore runs unchanged in dev, staging and prod: build once, promote the same digest. For a private override, use `.env.development.local` (gitignored).
+
+## Configuration
+
+| Build arg | Default | Meaning |
+|---|---|---|
+| `APP_VERSION` | `dev` | Version shown in the header: `X.Y.Z` for a release, `main-<short sha>` for a main build. Set by CI. |
+
+There is no runtime configuration.
+
+## Build and release
+
+CI is defined in `.github/workflows/ci.yml` and runs the org's shared pipelines from `atkaridarshan-org/ci-workflows`:
+
+- Pull request: `npm ci`, `npm run lint` (zero warnings allowed), `npm run build`, and an image build with a vulnerability report.
+- Merge to `main`: the image is published as `ghcr.io/atkaridarshan-org/bookstore-frontend:main-<short sha>`, which the dev environment follows automatically.
+- Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed as `ghcr.io/atkaridarshan-org/bookstore-frontend:X.Y.Z`, scanned, given an SBOM and signed with cosign.
+
+To release:
+
+```bash
+git tag v1.2.3 && git push origin v1.2.3
+```
+
+Deployment is handled in `platform-gitops`, where Kargo picks up the new tag and promotes it through dev, staging and prod.
+
+## How the image is built
+
+- Stage 1 (`node:22-alpine`) runs `npm ci` and `npm run build` with `VITE_APP_VERSION` set from `APP_VERSION`.
+- Stage 2 is `nginxinc/nginx-unprivileged`, which runs as uid 101 and listens on 8080, so the pod needs no root and no privileged port, as the cluster's Pod Security and Kyverno rules require. Only `dist/` and `nginx.conf` are copied in.
+- `nginx.conf` sends unknown paths to `index.html`, so reloading a deep link such as `/books/details/<id>` works, and sets caching: hashed files in `/assets/` are cached for a year, `index.html` never.
+
+## Known gaps
+
+- There are no automated tests yet; CI runs the linter and a production build.
