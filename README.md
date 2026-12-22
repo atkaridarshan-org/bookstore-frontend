@@ -2,7 +2,9 @@
 
 The Bookstore web UI: a React single-page app (Vite, Tailwind) for listing, creating, editing and deleting books through the `bookstore-backend` API. In production it is a static site served by nginx.
 
-Part of the **Bookstore** project (with `bookstore-frontend` and `bookstore-backend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
+![The list of books, with buttons to add, view, edit and delete a book](docs/images/book-list.jpg)
+
+Part of the **Bookstore** project (with `bookstore-backend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
 
 ## Run locally
 
@@ -55,7 +57,7 @@ To release:
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-Deployment is handled in `platform-gitops`, where Kargo picks up the new tag and promotes it through dev, staging and prod.
+Deployment is handled in `platform-gitops`. Kargo puts a new release in staging by itself, then opens a pull request there; merging it deploys the same image to prod. To roll back, revert that commit in `platform-gitops`. What each version changed is under [Releases](https://github.com/atkaridarshan-org/bookstore-frontend/releases).
 
 ## How the image is built
 
