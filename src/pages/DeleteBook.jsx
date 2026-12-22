@@ -15,7 +15,7 @@ const DeleteBook = () => {
     setLoading(true);
     const url = import.meta.env.VITE_API_BACKEND_URL;
     axios
-      .delete(`${url}/books/${id}`)
+      .delete(`${url}/api/books/${id}`)
       .then(() => {
         setLoading(false);
         enqueueSnackbar("Book Deleted Successfully", { variant: "success" });

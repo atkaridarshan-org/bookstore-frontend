@@ -13,7 +13,7 @@ const ShowBook = () => {
   useEffect(() => {
     const url = import.meta.env.VITE_API_BACKEND_URL;
     axios
-      .get(`${url}/books/${id}`)
+      .get(`${url}/api/books/${id}`)
       .then((response) => {
         setBooks(response.data);
         setLoading(false);
