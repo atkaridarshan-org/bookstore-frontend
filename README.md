@@ -46,8 +46,8 @@ There is no runtime configuration.
 CI is defined in `.github/workflows/ci.yml` and runs the org's shared pipelines from `atkaridarshan-org/ci-workflows`:
 
 - Pull request: `npm ci`, `npm run lint` (zero warnings allowed), `npm run build`, and an image build with a vulnerability report.
-- Merge to `main`: the image is published as `ghcr.io/atkaridarshan-org/bookstore-frontend:main-<short sha>`, which the dev environment follows automatically.
-- Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed as `ghcr.io/atkaridarshan-org/bookstore-frontend:X.Y.Z`, scanned, given an SBOM and signed with cosign.
+- Merge to `main`: the image is published to Amazon ECR as `bookstore-frontend:main-<short sha>`, which the dev environment follows automatically.
+- Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed to Amazon ECR as `bookstore-frontend:X.Y.Z`, scanned, given an SBOM and signed with cosign.
 
 To release:
 

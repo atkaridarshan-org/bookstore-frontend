@@ -25,17 +25,16 @@ jobs:
 
   image-check:
     if: github.event_name == 'pull_request'
-    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-build.yml@v1
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-build.yml@v2
     permissions:
       contents: read
 
   publish:
     if: github.event_name == 'push'
     needs: install
-    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-release.yml@v1
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-release.yml@v2
     permissions:
       contents: read
-      packages: write
       id-token: write
       security-events: write
     with:
