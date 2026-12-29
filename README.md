@@ -47,9 +47,9 @@ There is no runtime configuration.
 
 CI is defined in `.github/workflows/ci.yml` and runs the org's shared pipelines from `atkaridarshan-org/ci-workflows`:
 
-- Pull request: `npm ci`, `npm run lint` (zero warnings allowed), `npm run build`, and an image build with a vulnerability report.
+- Pull request: `npm ci`, `npm run lint` (zero warnings allowed), `npm run build`, and an image build that fails on a [critical vulnerability with a fix](https://github.com/atkaridarshan-org/ci-workflows#when-a-vulnerability-blocks-a-build).
 - Merge to `main`: the image is published to Amazon ECR as `bookstore-frontend:main-<short sha>`, which the dev environment follows automatically.
-- Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed to Amazon ECR, scanned, given an SBOM and signed with cosign. Then it is tagged `bookstore-frontend:X.Y.Z`.
+- Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed to Amazon ECR, scanned and signed with cosign, with a signed SBOM and build provenance. A critical vulnerability with a fix stops the release. Last, it is tagged `bookstore-frontend:X.Y.Z`.
 
 To release:
 
