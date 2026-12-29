@@ -57,7 +57,13 @@ To release:
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-Deployment is handled in `platform-gitops`. Kargo puts a new release in staging by itself, then opens a pull request there; merging it deploys the same image to prod. To roll back, first stop Kargo from moving forward again, then revert that commit, as described under [Common tasks](https://github.com/atkaridarshan-org/platform-gitops#common-tasks). What each version changed is under [Releases](https://github.com/atkaridarshan-org/bookstore-frontend/releases), which CI creates after the image is published, from the titles of the merged pull requests.
+What each version changed is under [Releases](https://github.com/atkaridarshan-org/bookstore-frontend/releases), which CI creates after the image is published, from the titles of the merged pull requests.
+
+Deployment is handled in `platform-gitops`:
+
+- **Staging:** Kargo deploys a new release by itself.
+- **Prod:** Kargo then opens a pull request there. Merging it deploys the same image.
+- **Roll back:** first stop Kargo from moving forward again, then revert that commit, as described under [Common tasks](https://github.com/atkaridarshan-org/platform-gitops#common-tasks).
 
 ## How the image is built
 
