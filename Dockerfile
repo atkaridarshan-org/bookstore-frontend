@@ -12,14 +12,10 @@ COPY . .
 ARG APP_VERSION=dev
 RUN VITE_APP_VERSION=$APP_VERSION npm run build
 
-# ────────────── Stage 2: serve with nginx, without root ──────────────
-FROM nginx:stable-alpine
-# nginx writes its pid file and temporary files here. nginx.conf listens on 8080, so no privileged port is needed.
-RUN chown nginx:nginx /run /var/cache/nginx
+# ────────────── Stage 2: serve with unprivileged nginx ──────────────
+# nginx-unprivileged runs as uid 101 and listens on 8080, so no root and no privileged port.
+FROM nginxinc/nginx-unprivileged:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
-
-# The image's nginx user. Numeric, because Kubernetes cannot verify that a named user is not root.
-USER 101
 
 EXPOSE 8080

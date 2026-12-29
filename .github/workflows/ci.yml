@@ -25,7 +25,7 @@ jobs:
 
   image-check:
     if: github.event_name == 'pull_request'
-    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-build.yml@v2
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/container-build.yml@main
     permissions:
       contents: read
 
